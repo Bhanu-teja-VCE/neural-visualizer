@@ -1,0 +1,532 @@
+/* ========================================
+   Neural Network Audio Visualizer Styles
+   Color Palette: Deep Black + Cyan + Magenta
+======================================== */
+
+:root {
+    --bg-deep-black: #000000;
+    --bg-dark: #0a0a0a;
+    --cyan-neon: #00f5ff;
+    --cyan-glow: #00d4ff;
+    --cyan-soft: rgba(0, 245, 255, 0.3);
+    --magenta-neon: #ff00ff;
+    --magenta-glow: #ff00cc;
+    --magenta-soft: rgba(255, 0, 255, 0.3);
+    --white: #ffffff;
+    --gray-light: #888888;
+    --gray-dark: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--bg-deep-black);
+    color: var(--white);
+}
+
+/* ========================================
+   Canvas - Full Screen
+======================================== */
+#neural-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ========================================
+   Permission Overlay
+======================================== */
+.permission-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.95) 0%, rgba(10, 0, 20, 0.98) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+
+.permission-overlay.hidden {
+    display: none;
+}
+
+.permission-card {
+    max-width: 500px;
+    padding: 60px 50px;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(20, 20, 30, 0.8), rgba(10, 10, 15, 0.9));
+    border-radius: 24px;
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    box-shadow:
+        0 0 60px rgba(0, 245, 255, 0.1),
+        0 0 100px rgba(255, 0, 255, 0.05),
+        inset 0 0 100px rgba(0, 0, 0, 0.5);
+    animation: card-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes card-glow {
+    0% {
+        box-shadow: 0 0 60px rgba(0, 245, 255, 0.1), 0 0 100px rgba(255, 0, 255, 0.05), inset 0 0 100px rgba(0, 0, 0, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 80px rgba(0, 245, 255, 0.2), 0 0 120px rgba(255, 0, 255, 0.1), inset 0 0 100px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.neural-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 30px;
+}
+
+.brain-icon {
+    width: 100%;
+    height: 100%;
+    animation: pulse-icon 2s ease-in-out infinite;
+}
+
+.brain-icon .node {
+    fill: var(--cyan-neon);
+    filter: drop-shadow(0 0 8px var(--cyan-neon));
+    animation: node-pulse 1.5s ease-in-out infinite alternate;
+}
+
+.brain-icon .node:nth-child(even) {
+    fill: var(--magenta-neon);
+    filter: drop-shadow(0 0 8px var(--magenta-neon));
+    animation-delay: 0.5s;
+}
+
+.brain-icon .connection {
+    stroke: var(--cyan-soft);
+    stroke-width: 1.5;
+    animation: connection-pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes node-pulse {
+    0% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes connection-pulse {
+
+    0%,
+    100% {
+        stroke-opacity: 0.3;
+    }
+
+    50% {
+        stroke-opacity: 0.8;
+    }
+}
+
+.permission-card h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, var(--cyan-neon), var(--magenta-neon));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.permission-card p {
+    font-size: 1.1rem;
+    color: var(--gray-light);
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.start-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--bg-deep-black);
+    background: linear-gradient(135deg, var(--cyan-neon), var(--cyan-glow));
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow:
+        0 0 30px rgba(0, 245, 255, 0.4),
+        inset 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.start-button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow:
+        0 0 50px rgba(0, 245, 255, 0.6),
+        0 10px 40px rgba(0, 245, 255, 0.3),
+        inset 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.start-button:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.permission-note {
+    font-size: 0.85rem !important;
+    color: var(--gray-dark) !important;
+    margin-top: 25px !important;
+    margin-bottom: 0 !important;
+}
+
+/* ========================================
+   UI Controls
+======================================== */
+.controls {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.controls.hidden {
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+}
+
+.volume-meter {
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 12px;
+    padding: 15px 20px;
+    backdrop-filter: blur(10px);
+}
+
+.meter-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    color: var(--cyan-neon);
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.meter-bar {
+    width: 200px;
+    height: 8px;
+    background: rgba(0, 245, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--cyan-neon), var(--magenta-neon));
+    border-radius: 4px;
+    transition: width 0.05s ease-out;
+    box-shadow: 0 0 15px var(--cyan-neon);
+}
+
+.frequency-display {
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(255, 0, 255, 0.2);
+    border-radius: 12px;
+    padding: 15px 20px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.freq-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    color: var(--magenta-neon);
+    letter-spacing: 3px;
+}
+
+.freq-indicator {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--magenta-soft);
+    transition: all 0.1s ease-out;
+    box-shadow: 0 0 5px var(--magenta-neon);
+}
+
+.freq-indicator.active {
+    background: var(--magenta-neon);
+    box-shadow: 0 0 30px var(--magenta-neon), 0 0 60px var(--magenta-glow);
+    transform: scale(1.5);
+}
+
+.stats {
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px 20px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    gap: 25px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    color: var(--gray-light);
+    letter-spacing: 2px;
+}
+
+.stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+}
+
+/* ========================================
+   Info Panel
+======================================== */
+.info-panel {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 100;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.info-panel.hidden {
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+}
+
+.info-toggle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(10, 10, 15, 0.8);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    color: var(--cyan-neon);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.info-toggle:hover {
+    background: rgba(0, 245, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.info-toggle svg {
+    width: 24px;
+    height: 24px;
+}
+
+.info-content {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 300px;
+    background: rgba(10, 10, 15, 0.95);
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 16px;
+    padding: 25px;
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.info-toggle:hover+.info-content,
+.info-content:hover {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.info-content h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: var(--cyan-neon);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.info-content p {
+    font-size: 0.95rem;
+    color: var(--gray-light);
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.info-content ul {
+    list-style: none;
+}
+
+.info-content li {
+    font-size: 0.9rem;
+    color: var(--gray-light);
+    padding: 8px 0;
+    padding-left: 20px;
+    position: relative;
+}
+
+.info-content li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cyan-neon);
+    box-shadow: 0 0 10px var(--cyan-neon);
+}
+
+.info-content li:nth-child(2)::before {
+    background: var(--magenta-neon);
+    box-shadow: 0 0 10px var(--magenta-neon);
+}
+
+.info-content .cyan {
+    color: var(--cyan-neon);
+    font-weight: 600;
+}
+
+.info-content .magenta {
+    color: var(--magenta-neon);
+    font-weight: 600;
+}
+
+/* ========================================
+   Responsive Design
+======================================== */
+@media (max-width: 768px) {
+    .permission-card {
+        margin: 20px;
+        padding: 40px 30px;
+    }
+
+    .permission-card h1 {
+        font-size: 1.5rem;
+    }
+
+    .start-button {
+        padding: 15px 30px;
+        font-size: 0.9rem;
+    }
+
+    .controls {
+        bottom: 20px;
+        left: 20px;
+    }
+
+    .meter-bar {
+        width: 150px;
+    }
+
+    .stats {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .info-panel {
+        top: 20px;
+        right: 20px;
+    }
+
+    .info-content {
+        width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .neural-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .permission-card h1 {
+        font-size: 1.2rem;
+    }
+
+    .permission-card p {
+        font-size: 0.95rem;
+    }
+
+    .controls {
+        bottom: 15px;
+        left: 15px;
+        right: 15px;
+    }
+
+    .meter-bar {
+        width: 100%;
+    }
+
+    .volume-meter,
+    .frequency-display,
+    .stats {
+        width: 100%;
+    }
+}

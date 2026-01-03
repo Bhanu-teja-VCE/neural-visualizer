@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Network Audio Visualizer | Audio Reactive Experience</title>
+    <meta name="description"
+        content="An immersive audio-reactive neural network visualizer. Connect your microphone and watch particles dance to your sound.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Permission Overlay -->
+    <div id="permission-overlay" class="permission-overlay">
+        <div class="permission-card">
+            <div class="neural-icon">
+                <svg viewBox="0 0 100 100" class="brain-icon">
+                    <circle cx="50" cy="30" r="6" class="node" />
+                    <circle cx="25" cy="50" r="5" class="node" />
+                    <circle cx="75" cy="50" r="5" class="node" />
+                    <circle cx="35" cy="75" r="5" class="node" />
+                    <circle cx="65" cy="75" r="5" class="node" />
+                    <circle cx="50" cy="55" r="7" class="node" />
+                    <line x1="50" y1="30" x2="25" y2="50" class="connection" />
+                    <line x1="50" y1="30" x2="75" y2="50" class="connection" />
+                    <line x1="50" y1="30" x2="50" y2="55" class="connection" />
+                    <line x1="25" y1="50" x2="50" y2="55" class="connection" />
+                    <line x1="75" y1="50" x2="50" y2="55" class="connection" />
+                    <line x1="50" y1="55" x2="35" y2="75" class="connection" />
+                    <line x1="50" y1="55" x2="65" y2="75" class="connection" />
+                    <line x1="25" y1="50" x2="35" y2="75" class="connection" />
+                    <line x1="75" y1="50" x2="65" y2="75" class="connection" />
+                </svg>
+            </div>
+            <h1>Neural Network Visualizer</h1>
+            <p>Experience a mesmerizing audio-reactive neural network. Your voice and sounds will bring this digital
+                synaptic network to life.</p>
+            <button id="start-btn" class="start-button">
+                <span class="btn-text">Enable Microphone</span>
+                <span class="btn-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="23" />
+                        <line x1="8" y1="23" x2="16" y2="23" />
+                    </svg>
+                </span>
+            </button>
+            <p class="permission-note">Microphone access is required for audio reactivity</p>
+        </div>
+    </div>
+
+    <!-- Main Visualizer -->
+    <canvas id="neural-canvas"></canvas>
+
+    <!-- UI Controls -->
+    <div id="controls" class="controls hidden">
+        <div class="volume-meter">
+            <div class="meter-label">VOLUME</div>
+            <div class="meter-bar">
+                <div id="volume-fill" class="meter-fill"></div>
+            </div>
+        </div>
+        <div class="frequency-display">
+            <div class="freq-label">BASS</div>
+            <div id="bass-indicator" class="freq-indicator"></div>
+        </div>
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-label">NODES</span>
+                <span id="node-count" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">CONNECTIONS</span>
+                <span id="connection-count" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">FPS</span>
+                <span id="fps-counter" class="stat-value">60</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div id="info-panel" class="info-panel hidden">
+        <button id="toggle-info" class="info-toggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+        </button>
+        <div class="info-content">
+            <h3>How It Works</h3>
+            <p>This visualizer analyzes audio frequencies from your microphone in real-time.</p>
+            <ul>
+                <li><span class="cyan">Cyan nodes</span> react to high frequencies</li>
+                <li><span class="magenta">Magenta nodes</span> react to low frequencies (bass)</li>
+                <li>Louder sounds create stronger, brighter connections</li>
+                <li>Silence allows particles to float peacefully</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="visualizer.js"></script>
+</body>
+
+</html>
